@@ -1,105 +1,114 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#087b59">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>MIWA 錠前検索 | DAIZEN</title>
+<meta name="theme-color" content="#087b59">
+<title>MIWA 錠前検索</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f4;color:#16302b;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-header{background:#087b59;color:white;padding:18px}
-header small{letter-spacing:2px;font-weight:700}
+header{background:#087b59;color:white;padding:20px}
+header small{letter-spacing:2px;font-weight:bold}
 h1{font-size:24px;margin:5px 0}
+h2{font-size:23px;margin:8px 0 16px}
+h3{margin:0 0 12px}
 main{max-width:660px;margin:auto;padding:15px 14px 40px}
-h2{font-size:21px;margin:0 0 14px}
-h3{margin:0 0 10px}
-p{line-height:1.55}
 button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:12px;padding:13px 12px;font-weight:700;background:#087b59;color:white;min-height:48px}
-button.secondary{background:#e6eeeb;color:#153c31}
-button.option{width:100%;background:white;color:#173b31;text-align:left;border:1px solid #d1e0db;margin:5px 0;display:flex;align-items:center;gap:12px}
-button.option span{flex:1}
-button.option svg{width:55px;height:56px}
-button.option small{display:block;font-weight:400;color:#5b726a;margin-top:3px}
-.panel{background:white;padding:16px;border:1px solid #dce7e3;border-radius:15px;margin:12px 0}
-.row{display:flex;gap:9px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:14px 12px;font-weight:bold;background:#087b59;color:white;min-height:48px;cursor:pointer}
+button:active{transform:scale(.98)}
+button.secondary{background:#e1ebe7;color:#183d31}
+button.option{display:flex;align-items:center;gap:12px;width:100%;background:white;color:#16302b;border:1px solid #d5e2dd;margin:10px 0;text-align:left;padding:18px}
+.option span{flex:1}
+.option small{display:block;color:#64786f;font-size:12px;margin-top:5px}
+.option svg{width:54px;height:54px}
+.panel{background:white;border:1px solid #dce7e3;border-radius:15px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px}
 .row button{flex:1}
+input,select{width:100%;padding:14px;border:1px solid #bacfc6;border-radius:10px;background:white;color:#16302b;font-size:16px}
 .field{display:block;margin:14px 0}
-.field span{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
-input,select{width:100%;padding:12px 10px;border:1px solid #b8cdc4;border-radius:9px;background:white;color:#18372e;font-size:16px}
-.hint{font-size:13px;color:#52675f;line-height:1.6}
-.step{color:#087b59;font-size:13px;font-weight:800;margin:5px 0 10px}
+.field span{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}
+.step,.count{font-size:13px;font-weight:bold;color:#087b59}
+.bar{display:flex;gap:4px;margin:10px 0 18px}
+.bar i{height:5px;flex:1;background:#d1e0d9;border-radius:5px}
+.bar i.on{background:#087b59}
+.photo{border-radius:12px;overflow:hidden;background:#eee}
+.photo svg{width:100%;height:auto;display:block}
+.entry{display:flex;align-items:center;border:2px solid #087b59;border-radius:12px;padding:8px 14px;background:white;margin:14px 0}
+.entry input{border:0;outline:none;text-align:center;font-size:36px;font-weight:bold;min-width:0}
+.entry b{font-size:20px}
+.nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:18px}
+.caption{font-size:11px;text-align:center;color:#62746d;margin:7px 0}
+.hint{font-size:13px;color:#52675f;line-height:1.7}
+.note{background:#fff6e5;color:#76541c;border-radius:10px;padding:13px;font-size:13px;line-height:1.7}
+.review{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #dce7e3;padding:12px 0}
+.review button{min-height:32px;padding:6px 12px;font-size:13px}
+.model{font-size:27px;font-weight:800;margin:6px 0}
+.status{font-size:13px;font-weight:bold;color:#087b59}
 .result{border-left:4px solid #8eaaa0}
 .result.near{border-left-color:#087b59}
-.status{font-size:14px;font-weight:800;color:#52675f}
-.near .status{color:#087b59}
-.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.spec div{background:#f0f5f3;padding:9px;border-radius:8px}
-.spec small{display:block;color:#516760;font-size:12px}
-.spec b{font-size:16px}
-.diagram{display:block;width:100%;max-width:350px;margin:auto}
-.red{color:#b42323}
-.source{font-size:12px;color:#5d7068}
-.note{padding:10px 12px;background:#fff8e9;border-radius:9px;color:#77541a;font-size:13px;line-height:1.6}
-.bar{display:flex;gap:5px;margin:10px 0 17px}
-.bar i{flex:1;height:4px;border-radius:3px;background:#d2e0da}
-.bar i.on{background:#087b59}
-.model{font-size:25px;font-weight:800}
-.search{display:flex;gap:8px}
-.search input{flex:1;min-width:0}
-.search button{white-space:nowrap}
-details{margin:10px 0}
-summary{cursor:pointer;color:#087b59;font-weight:700}
-.sub{font-size:13px;color:#52675f}
-.compare{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0;font-size:13px;line-height:1.4}
-.compare th,.compare td{padding:9px 4px;border-bottom:1px solid #dce7e3;text-align:left;overflow-wrap:anywhere;vertical-align:middle}
-.compare thead th{background:#eaf2ef;font-size:12px}
+.compare{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px;margin:15px 0}
+.compare th,.compare td{padding:10px 4px;border-bottom:1px solid #dce7e3;text-align:left;overflow-wrap:anywhere}
+.compare thead{background:#eaf2ef}
 .compare th:first-child{width:28%}
 .compare th:nth-child(2){width:18%}
 .compare th:nth-child(3){width:27%}
-.compare .delta,.compare .product{font-weight:700}
-.compare .ok .delta{color:#087b59}
-.compare .close .delta,.compare .far .delta,.compare .close .product,.compare .far .product{color:#b42323}
-.compare .unknown .delta,.compare .unknown .product{color:#66736e}
-.compare .close,.compare .far{background:#fff5f4}
-@media print{
-header,button,.bar,.no-print{display:none!important}
-body{background:white}
-main{padding:0}
-.panel{break-inside:avoid}
-}
+.ok{color:#087b59}
+.red,.bad{color:#bd252b}
+.unknown{color:#76827c}
+.bad td{background:#fff4f4}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.spec div{background:#edf4f1;padding:10px;border-radius:8px}
+.spec small{display:block;color:#52675f;font-size:12px}
+summary{font-weight:bold;color:#087b59;cursor:pointer;margin:12px 0}
+.search{display:flex;gap:8px}
+.search input{min-width:0}
+.search button{white-space:nowrap}
+footer{text-align:center;font-size:11px;color:#687c73;padding:15px}
+.arrow{animation:pulse 1.8s ease-in-out infinite}
+.guide{animation:appear .25s ease-out}
+@keyframes pulse{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes appear{from{opacity:.75;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.arrow,.guide{animation:none}}
+@media print{header,button,.bar,footer{display:none}body{background:white}.panel{break-inside:avoid}}
 </style>
 </head>
 <body>
+
 <header>
 <small>DAIZEN / 大善硝子店</small>
 <h1>MIWA 錠前検索</h1>
-<div style="font-size:13px">総合カタログ第34版対応・Ver.2.2 寸法比較検索</div>
+<div style="font-size:13px">Ver.2.3 採寸ナビ</div>
 </header>
-<main><div id="app"></div></main>
+
+<main id="app"></main>
+
+<footer>
+大善硝子店制作<br>
+美和ロック非公式アプリ
+</footer>
+
 <script>
 'use strict';
 
 const DB=[
-{id:'LA',door:'開き戸',kind:'レバーハンドル錠',name:'レバーハンドル錠',bs:[31,38,51,64,76,100],space:80,t:[29,66],f:[0,1,2,3,4,5,6,8],c:'U9・WR・PR・LB・JN',p:'148–150',d:'181–185、189',note:'ハンドル形状番号が必要。BS31は小判座仕様。LBはBS38以上。ハンドル・仕上別の条件あり。'},
-{id:'HM',door:'開き戸',kind:'ノブ錠',name:'本締付モノロック',bs:[51,64,76,100,127],t:[33,66],ft:{8:[33,50]},f:[0,1,2,3,4,8],c:'U9・WR・PR・JN',p:'220–221',d:'244–247',note:'ノブ形状D/W/U/C等を確認。8型はD/Wのみ。PRはD/W・ST・扉厚33〜50未満。0型はBS127不可。HMS等は別仕様。'},
-{id:'DA',door:'開き戸',kind:'本締錠',name:'彫込式本締錠',bs:[31,38,51,64,76,100],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・PR・LB・JN',p:'259',d:'279、281',note:'LBはBS38以上。アルミ仕上は扉厚33〜50未満。DAR・DAS等は別仕様。'},
+{id:'LA',door:'開き戸',kind:'レバーハンドル錠',name:'レバーハンドル錠',bs:[31,38,51,64,76,100],space:80,t:[29,66],f:[0,1,2,3,4,5,6,8],c:'U9・WR・PR・LB・JN',p:'148–150',d:'181–185、189',note:'ハンドル形状番号が必要。BS31は小判座仕様。LBはBS38以上。'},
+{id:'HM',door:'開き戸',kind:'ノブ錠',name:'本締付モノロック',bs:[51,64,76,100,127],t:[33,66],ft:{8:[33,50]},f:[0,1,2,3,4,8],c:'U9・WR・PR・JN',p:'220–221',d:'244–247',note:'ノブ形状D/W/U/C等を確認。8型はD/Wのみ。PRはD/W・ST・扉厚33〜50未満。0型はBS127不可。'},
+{id:'DA',door:'開き戸',kind:'本締錠',name:'彫込式本締錠',bs:[31,38,51,64,76,100],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・PR・LB・JN',p:'259',d:'279、281',note:'LBはBS38以上。アルミ仕上は扉厚33〜50未満。DAR・DASは別仕様。'},
 {id:'DVF',door:'開き戸',kind:'本締錠',name:'鎌デッド本締錠',bs:[51,64],t:[29,66],f:[1,4],c:'U9・PR・LB・JN',p:'258',d:'276–277',note:'LBは扉厚29〜33未満の設定なし。仕上G1/S1は33〜50未満。'},
-{id:'FG3',door:'片引き戸',kind:'戸先鎌錠',name:'静音引戸鎌錠',bs:[51],depth:73,frontH:200,frontW:25,pitch:180,t:[29,66],f:[1,2,3,4,5,8],gapMax:4,c:'U9・WR・PR・LB・JN',p:'394–395',d:'405–406、408',note:'標準FG3のフロント。FG3Dは幅22mm。FTは扉厚33・36・40mmのみ。'},
-{id:'FGT',door:'片引き戸',kind:'自動施錠鎌錠',name:'自動施錠引戸鎌錠',bs:[51],depth:85,t:[29,58],f:[1,4],c:'U9・WR・PR・LB・JN',p:'396',d:'407–408',note:'自閉装置が必要。最小閉扉力15N以上・扉重量120kg以下。FG3と扉面加工同一だがケース深さが異なる。'},
-{id:'SL77',door:'片引き戸',kind:'戸先鎌錠',name:'狭框引戸鎌錠',bs:[24],depth:42,frontH:180,frontW:20,pitch:156,t:[25,41],ft:{2:[29,41],8:[29,46]},f:[1,2,3,8],gapMax:4,gapEmbedMax:1,c:'U9・WR',p:'397',d:'409',note:'2型の29〜33未満はアルミ・スチール扉限定。内部専用。'},
-{id:'SL80',door:'片引き戸',kind:'レバーハンドル錠',name:'レバーハンドル付引戸鎌錠',bs:[38],space:65,depth:55.5,t:[29,42],f:[0,1,2,3,4,6,8],gapMax:3,c:'U9・WR・PR・LB・JN',p:'398',d:'410',note:'扉重量30kg以下。内部専用。'},
-{id:'UD11',door:'片引き戸',kind:'ロッド錠',name:'引戸錠（上ロッド）',bs:[51],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・JN',p:'399',d:'411',note:'上ロッドのみ。扉高さD・扉下端からシリンダー中心Mを発注時指示。PR/LB不可。'},
-{id:'UD12',door:'片引き戸',kind:'ロッド錠',name:'引戸錠（上下ロッド）',bs:[51],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・JN',p:'399',d:'411',note:'上下ロッド。扉高さD・扉下端からシリンダー中心Mを発注時指示。PR/LB不可。'},
-{id:'FN',door:'片引き戸',kind:'戸先鎌錠',name:'狭框引戸鎌錠',bs:[35],depth:52,t:[25,66],f:[1,2,3,4,5,6,8],gapMax:2,c:'U9・WR・PR・LB・JN',p:'400',d:'412–413',note:'内部専用。大型・中型サムターン仕様あり。'},
-{id:'PSL102',door:'片引き戸',kind:'グリップハンドル空錠',name:'引戸用グリップハンドル空錠',bs:[51],depth:79,t:[33,50],f:[0],gapMax:2,c:'なし',p:'401',d:'414',note:'受注生産。SV仕上。'},
-{id:'SL99',door:'引違い戸',kind:'召合せ錠',name:'引違戸錠',inner:[26,66],outer:[26,66],f:[1,2,3,5],gap:[4.5,9],embed:[1.5,6],c:'U9・WR・PR・LB・JN',p:'402',d:'415–416',note:'框厚22〜26はライナー使用可。5型は42未満、1/2型のLB・JNは58未満。V型振れ止めあり。'},
-{id:'SL12',door:'引違い戸',kind:'召合せ錠',name:'引違戸錠',inner:[26,75],outer:[20,70],f:[1,2,3],gap:[3.5,10],embed:[0,7],c:'U9',p:'403',d:'417–418',note:'外網戸付き・3連/4連引戸向け。V型あり。外框＋チリ60以上の場合は長いキー指定。'},
-{id:'SL12T',door:'引違い戸',kind:'召合せ錠',name:'引違戸錠（トリガー付）',inner:[26,75],outer:[20,70],f:[1,2,3],gap:[3.5,9],embed:[0,6],c:'U9',p:'403',d:'417–418',note:'外網戸付き・3連/4連引戸向け。V型あり。外框＋チリ60以上の場合は長いキー指定。'},
-{id:'SL16',door:'引違い戸',kind:'召合せ錠',name:'両面シリンダー付引違戸錠',inner:[26,61],outer:[26,61],f:[4],gap:[5,9],embed:[2,6],c:'U9・WR・PR',p:'404',d:'419',note:'SL16-4Vのみ。振れ止め付き。'}
+{id:'FG3',door:'片引き戸',kind:'戸先鎌錠',name:'静音引戸鎌錠',bs:[51],depth:73,frontH:200,frontW:25,pitch:180,t:[29,66],f:[1,2,3,4,5,8],c:'U9・WR・PR・LB・JN',p:'394–395',d:'405–406、408',note:'標準FG3。FG3Dはフロント幅22mm。FTは扉厚33・36・40mmのみ。'},
+{id:'FGT',door:'片引き戸',kind:'自動施錠鎌錠',name:'自動施錠引戸鎌錠',bs:[51],depth:85,t:[29,58],f:[1,4],c:'U9・WR・PR・LB・JN',p:'396',d:'407–408',note:'自閉装置が必要。FG3と扉面加工同一だがケース深さが異なる。'},
+{id:'SL77',door:'片引き戸',kind:'戸先鎌錠',name:'狭框引戸鎌錠',bs:[24],depth:42,frontH:180,frontW:20,pitch:156,t:[25,41],ft:{2:[29,41],8:[29,46]},f:[1,2,3,8],c:'U9・WR',p:'397',d:'409',note:'内部専用。2型の29〜33未満はアルミ・スチール扉限定。'},
+{id:'SL80',door:'片引き戸',kind:'レバーハンドル錠',name:'レバーハンドル付引戸鎌錠',bs:[38],space:65,depth:55.5,t:[29,42],f:[0,1,2,3,4,6,8],c:'U9・WR・PR・LB・JN',p:'398',d:'410',note:'内部専用。扉重量30kg以下。'},
+{id:'UD11',door:'片引き戸',kind:'ロッド錠',name:'引戸錠・上ロッド',bs:[51],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・JN',p:'399',d:'411',note:'上ロッドのみ。扉高さD・扉下端からシリンダー中心Mを発注時指示。'},
+{id:'UD12',door:'片引き戸',kind:'ロッド錠',name:'引戸錠・上下ロッド',bs:[51],t:[29,66],f:[1,2,3,4,5,6,8],c:'U9・WR・JN',p:'399',d:'411',note:'上下ロッド。扉高さD・扉下端からシリンダー中心Mを発注時指示。'},
+{id:'FN',door:'片引き戸',kind:'戸先鎌錠',name:'狭框引戸鎌錠',bs:[35],depth:52,t:[25,66],f:[1,2,3,4,5,6,8],c:'U9・WR・PR・LB・JN',p:'400',d:'412–413',note:'内部専用。大型・中型サムターン仕様あり。'},
+{id:'PSL102',door:'片引き戸',kind:'グリップハンドル空錠',name:'引戸用グリップハンドル空錠',bs:[51],depth:79,t:[33,50],f:[0],c:'なし',p:'401',d:'414',note:'受注生産。SV仕上。'},
+{id:'SL99',door:'引違い戸',kind:'召合せ錠',name:'引違戸錠',inner:[26,66],outer:[26,66],f:[1,2,3,5],c:'U9・WR・PR・LB・JN',p:'402',d:'415–416',note:'框厚22〜26はライナー使用可。5型は42未満、1/2型のLB・JNは58未満。'},
+{id:'SL12',door:'引違い戸',kind:'召合せ錠',name:'引違戸錠',inner:[26,75],outer:[20,70],f:[1,2,3],c:'U9',p:'403',d:'417–418',note:'外網戸付き・3連/4連引戸向け。外框＋チリ60以上は長いキー指定。'},
+{id:'SL12T',door:'引違い戸',kind:'召合せ錠',name:'トリガー付引違戸錠',inner:[26,75],outer:[20,70],f:[1,2,3],c:'U9',p:'403',d:'417–418',note:'外網戸付き・3連/4連引戸向け。'},
+{id:'SL16',door:'引違い戸',kind:'召合せ錠',name:'両面シリンダー付引違戸錠',inner:[26,61],outer:[26,61],f:[4],c:'U9・WR・PR',p:'404',d:'419',note:'SL16-4Vのみ。振れ止め付き。'}
 ];
 
 const OLD=[
@@ -128,31 +137,41 @@ const FUN={
 8:'表示錠・内サムターン'
 };
 
-const labels={
-mark:'刻印',bs:'BS',thick:'扉厚',
-inner:'内框厚',outer:'外框厚',
-gap:'チリ',mount:'取付',
+const T={
+mark:'刻印・型式',
+bs:'バックセット',
 frontH:'フロント長さ',
 frontW:'フロント幅',
 pitch:'ビスピッチ',
+thick:'扉厚',
+inner:'内框厚',
+outer:'外框厚',
 depth:'ケース深さ',
-space:'スペーシング',
-fn:'機能番号',
+mount:'取付方法',
+fn:'外側・内側の操作',
 cy:'希望シリンダー',
-note:'備考'
+note:'現場名・備考',
+review:'採寸内容の確認'
 };
+
+const NUM=[
+'bs','frontH','frontW','pitch',
+'thick','inner','outer','depth'
+];
 
 const KEY='daizen-miwa-v2';
 
 let s={
 step:1,door:'',kind:'',
-values:{},memo:[],query:''
+values:{},memo:[],query:'',
+measureIndex:0
 };
 
 try{
 const a=JSON.parse(localStorage.getItem(KEY));
-if(a&&a.values&&Array.isArray(a.memo))
-s={...s,...a};
+if(a&&a.values&&Array.isArray(a.memo)){
+s={...s,...a}
+}
 }catch(e){}
 
 delete s.values.gap;
@@ -160,14 +179,14 @@ delete s.values.space;
 
 const root=document.getElementById('app');
 
-function esc(x){
-return String(x??'').replace(/[&<>"']/g,a=>({
+function esc(v){
+return String(v??'').replace(/[&<>"']/g,x=>({
 '&':'&amp;',
 '<':'&lt;',
 '>':'&gt;',
 '"':'&quot;',
 "'":'&#39;'
-}[a]));
+}[x]));
 }
 
 function save(){
@@ -189,18 +208,15 @@ save();
 }
 
 function val(k){
-let v=s.values[k];
-if(v===''||v==null)return null;
-let n=Number(v);
+const v=s.values[k];
+if(v==null||v==='')return null;
+const n=Number(v);
 return Number.isFinite(n)&&n>=0?n:null;
 }
 
-function range(a){
-return a?`${a[0]}以上〜${a[1]}未満`:'—';
-}
-
 function norm(x){
-return String(x??'').trim().toUpperCase()
+return String(x??'').trim()
+.toUpperCase()
 .replace(/[－ー−–]/g,'-')
 .replace(/\s/g,'');
 }
@@ -209,79 +225,34 @@ function fmt(n){
 return Math.round(n*100)/100;
 }
 
+function range(a){
+return a?`${a[0]}以上〜${a[1]}未満`:'未収録';
+}
+
 function isModel(q,id){
-return q===id||q.startsWith(id+'-')||q.startsWith(id+'.');
+return q===id||
+q.startsWith(id+'-')||
+q.startsWith(id+'.');
 }
 
-function iconDoor(d){
-return `<svg viewBox="0 0 64 64" fill="none" stroke="#386357" stroke-width="2">
-<rect x="9" y="6" width="46" height="52" rx="2"/>
-${d==='開き戸'
-?'<path d="M13 9L43 16V53L13 56Z"/><circle cx="37" cy="34" r="2"/>'
-:d==='片引き戸'
-?'<path d="M32 7V57M38 29H45M43 23L49 29L43 35"/>'
-:'<path d="M32 7V57M28 31H18M21 27L17 31L21 35M36 38H46M43 34L47 38L43 42"/>'}
+function bar(n,i){
+return `<div class="bar">${
+Array.from({length:n},(_,j)=>
+`<i class="${j<=i?'on':''}"></i>`
+).join('')
+}</div>`;
+}
+
+function doorIcon(d){
+return `<svg viewBox="0 0 64 64"
+fill="none" stroke="#386357" stroke-width="2">
+<rect x="8" y="5" width="48" height="54" rx="2"/>
+${d==='開き戸'?
+'<path d="M12 8L43 16V52L12 56Z"/><circle cx="36" cy="34" r="2"/>':
+d==='片引き戸'?
+'<path d="M32 6V58M36 30H48M43 25L48 30L43 35"/>':
+'<path d="M32 6V58M27 27H15M20 22L15 27L20 32M37 38H49M44 33L49 38L44 43"/>'}
 </svg>`;
-}
-
-function guide(){
-return s.door==='引違い戸'?
-`<svg class="diagram" viewBox="0 0 330 190">
-<rect x="38" y="40" width="106" height="108" fill="#dce6e3" stroke="#50675e"/>
-<rect x="180" y="40" width="106" height="108" fill="#dce6e3" stroke="#50675e"/>
-<g stroke="#b42424" stroke-width="1.6">
-<path d="M38 25H144M38 19V31M144 19V31M180 25H286M180 19V31M286 19V31"/>
-</g>
-<g fill="#b42424" font-size="12" text-anchor="middle">
-<text x="91" y="16">外框厚</text>
-<text x="233" y="16">内框厚</text>
-</g>
-<g font-size="13" text-anchor="middle" fill="#24483c">
-<text x="91" y="99">室外側框</text>
-<text x="233" y="99">室内側框</text>
-</g>
-</svg>`:
-`<svg class="diagram" viewBox="0 0 330 240">
-<g fill="#e3eae7" stroke="#50675e" stroke-width="1.4">
-<rect x="57" y="27" width="22" height="181" rx="2"/>
-<rect x="79" y="42" width="157" height="151"/>
-<circle cx="157" cy="79" r="16" fill="white"/>
-<circle cx="68" cy="43" r="3" fill="white"/>
-<circle cx="68" cy="192" r="3" fill="white"/>
-</g>
-<g stroke="#b42424" stroke-width="1.3" fill="none">
-<path d="M79 15H157M79 10V20M157 10V20M157 30V60M79 220H236M79 215V225M236 215V225M25 27V208M20 27H30M20 208H30M41 43V192M36 43H46M36 192H46M57 234H79"/>
-</g>
-<g font-size="12" fill="#b42424" text-anchor="middle">
-<text x="118" y="11">BS</text>
-<text x="157" y="236">ケース深さ</text>
-<text x="16" y="118" transform="rotate(-90 16 118)">フロント長さ</text>
-<text x="33" y="118" transform="rotate(-90 33 118)">ビスピッチ</text>
-<text x="68" y="231">幅</text>
-</g>
-<text x="158" y="84" text-anchor="middle" fill="#33594b" font-size="9">中心</text>
-</svg>`;
-}
-
-function field(k,label,ph='わからなければ空欄'){
-return `<label class="field">
-<span>${esc(label)}</span>
-<input type="number" min="0" step="0.1" inputmode="decimal"
-value="${esc(s.values[k])}"
-placeholder="${esc(ph)}"
-oninput="set('${k}',this.value)">
-</label>`;
-}
-
-function sel(k,label,opts){
-return `<label class="field">
-<span>${esc(label)}</span>
-<select onchange="set('${k}',this.value)">
-<option value="">未確認</option>
-${opts.map(([v,l])=>`<option value="${esc(v)}"
-${String(s.values[k])===String(v)?'selected':''}>${esc(l)}</option>`).join('')}
-</select>
-</label>`;
 }
 
 function pickDoor(d){
@@ -289,11 +260,14 @@ s.door=d;
 s.kind='';
 s.values={};
 s.query='';
+s.measureIndex=0;
 go(2);
 }
 
 function pickKind(k){
+if(s.kind!==k)s.values={};
 s.kind=k;
+s.measureIndex=0;
 go(3);
 }
 
@@ -305,251 +279,516 @@ s.values={};
 go(4);
 }
 
-function searchDimensions(){
-for(const k of ['bs','thick','frontH','frontW','pitch','depth','inner','outer']){
+function resetNew(){
+s.door='';
+s.kind='';
+s.values={};
+s.query='';
+s.measureIndex=0;
+go(1);
+}
+
+function steps(){
+if(s.door==='引違い戸'){
+return [
+'mark','inner','outer','mount',
+'fn','cy','note','review'
+];
+}
+return [
+'mark','bs','frontH','frontW',
+'pitch','thick','depth',
+...(s.door==='片引き戸'?['mount']:[]),
+'fn','cy','note','review'
+];
+}
+
+function index(){
+return Math.min(
+steps().length-1,
+Math.max(0,Number(s.measureIndex)||0)
+);
+}
+
+function move(d){
+const a=steps(),i=index(),k=a[i];
+if(d>0&&NUM.includes(k)){
 const v=s.values[k];
-if(v!=null&&v!==''&&val(k)===null){
-alert(labels[k]+'は0以上の数値を入力してください');
+if(v!=null&&v!==''&&
+(!Number.isFinite(Number(v))||Number(v)<=0)){
+alert('正の寸法を入力するか、空欄にしてください。');
 return;
 }
 }
+if(i+d<0){
+go(2);
+return;
+}
+if(i+d>=a.length){
 go(4);
+return;
+}
+s.measureIndex=i+d;
+go(3);
 }
 
-function draw(){
+function jump(i){
+s.measureIndex=i;
+go(3);
+}
 
-let h=`<div class="step">STEP ${Math.min(s.step,4)} / 4
-${esc(s.door)} ${esc(s.kind)}</div>
-<div class="bar">
-${[1,2,3,4].map(n=>`<i class="${n<=s.step?'on':''}"></i>`).join('')}
+function defs(){
+return `<defs>
+<marker id="arr" markerWidth="5"
+markerHeight="5" refX="5" refY="2.5"
+orient="auto-start-reverse"
+markerUnits="strokeWidth">
+<path d="M0 0L5 2.5L0 5Z"
+fill="#ed202d" stroke="white" stroke-width=".25"/>
+</marker>
+<linearGradient id="metal">
+<stop stop-color="#879297"/>
+<stop offset=".25" stop-color="#f3f5f6"/>
+<stop offset=".5" stop-color="#b6bec3"/>
+<stop offset=".8" stop-color="#e7ebed"/>
+<stop offset="1" stop-color="#828e94"/>
+</linearGradient>
+<linearGradient id="wood">
+<stop stop-color="#bd946e"/>
+<stop offset=".5" stop-color="#e8c6a0"/>
+<stop offset="1" stop-color="#cba17c"/>
+</linearGradient>
+<radialGradient id="round">
+<stop stop-color="#f4f6f7"/>
+<stop offset=".6" stop-color="#c2c9ce"/>
+<stop offset="1" stop-color="#7e898f"/>
+</radialGradient>
+</defs>`;
+}
+
+function marks(x1,y1,x2,y2,extra='',size=4){
+const d=`M${x1} ${y1}L${x2} ${y2}`;
+return `<g fill="none"
+stroke-linecap="round" stroke-linejoin="round">
+<path d="${extra}" stroke="white"
+stroke-width="${size+3}"/>
+<path d="${extra}" stroke="#ed202d"
+stroke-width="${size-1}"/>
+<g class="arrow">
+<path d="${d}" stroke="white"
+stroke-width="${size+4}"/>
+<path d="${d}" stroke="#ed202d"
+stroke-width="${size}"
+marker-start="url(#arr)"
+marker-end="url(#arr)"/>
+</g>
+</g>`;
+}
+
+function cross(x,y){
+return `<path d="M${x-9} ${y}H${x+9}
+M${x} ${y-9}V${y+9}"
+stroke="#ed202d" stroke-width="2.5"/>`;
+}
+
+// 写真の切り出し位置
+const PHOTO={
+bs:[0,0,448,450],
+frontH:[448,0,456,450],
+frontW:[904,0,447,450],
+pitch:[0,450,600,394],
+thick:[600,450,600,394]
+};
+
+function photoGuide(k){
+const [x,y,w,h]=PHOTO[k];
+let m='';
+
+if(k==='bs'){
+m=marks(
+109,125,278,125,
+'M109 78V150M278 105V245',4
+);
+m+=cross(278,245);
+}
+
+if(k==='frontH'){
+m=marks(
+155,24,155,397,
+'M145 24H190M145 397H190',4
+);
+}
+
+if(k==='frontW'){
+m=marks(
+153,82,314,82,
+'M153 70V125M314 70V125',4
+);
+}
+
+if(k==='pitch'){
+m=marks(
+350,54,350,335,
+'M276 54H360M276 335H360',4
+);
+m+=cross(276,54);
+m+=cross(276,335);
+}
+
+if(k==='thick'){
+m=marks(
+193,55,382,55,
+'M193 35V75M382 35V75',4
+);
+}
+
+return `<div class="photo">
+<svg viewBox="0 0 ${w} ${h}"
+role="img" aria-label="${T[k]}">
+${defs()}
+<svg width="${w}" height="${h}"
+viewBox="${x} ${y} ${w} ${h}"
+preserveAspectRatio="none">
+<image href="miwa-guide.jpg"
+width="1351" height="844"/>
+</svg>
+${m}
+</svg>
+</div>
+<p class="caption">
+オリジナル写真調イラスト・代表例
+</p>`;
+}
+
+function rect(x,y,w,h,fill='url(#metal)'){
+return `<rect x="${x}" y="${y}"
+width="${w}" height="${h}" rx="2"
+fill="${fill}" stroke="#657177"/>`;
+}
+
+function screw(x,y){
+return `<circle cx="${x}" cy="${y}" r="7"
+fill="url(#metal)" stroke="#58636a"/>
+<path d="M${x-4} ${y}H${x+4}
+M${x} ${y-4}V${y+4}"
+stroke="#41494d" stroke-width="2"/>`;
+}
+
+function cylinder(x,y){
+return `<circle cx="${x}" cy="${y}" r="23"
+fill="url(#round)" stroke="#657177"/>
+<rect x="${x-3}" y="${y-9}"
+width="6" height="18" rx="2" fill="#344047"/>`;
+}
+
+function schematic(k){
+let a='',m='';
+const slide=s.door!=='開き戸';
+const fill=slide?'url(#metal)':'url(#wood)';
+const knob=s.kind==='ノブ錠';
+const lever=s.kind==='レバーハンドル錠'||
+s.kind==='グリップハンドル空錠';
+
+if(k==='inner'||k==='outer'){
+a=rect(40,55,120,170,fill)+
+rect(190,110,120,165,fill)+
+rect(125,90,28,100)+
+rect(194,140,28,100)+
+cylinder(139,139);
+
+const x=k==='outer'?40:190;
+const y=k==='outer'?38:93;
+m=marks(x,y,x+120,y,
+`M${x} ${y-10}V${y+25}
+M${x+120} ${y-10}V${y+25}`,3);
+
+a+=`<text x="100" y="244"
+font-size="12" text-anchor="middle">室外側</text>
+<text x="250" y="293"
+font-size="12" text-anchor="middle">室内側</text>`;
+}
+
+else if(k==='bs'){
+a=rect(40,24,280,250,fill)+
+rect(40,43,24,212)+
+screw(52,55)+screw(52,244);
+
+if(knob){
+a+=`<circle cx="185" cy="140" r="42"
+fill="url(#metal)" stroke="#657177"/>
+<circle cx="185" cy="140" r="30"
+fill="url(#round)" stroke="#657177"/>`;
+}else if(lever){
+a+=`<circle cx="185" cy="140" r="35"
+fill="url(#round)" stroke="#657177"/>
+<rect x="185" y="130" width="103"
+height="20" rx="10" fill="url(#metal)"
+stroke="#657177"/>`;
+}else{
+a+=cylinder(185,140);
+}
+
+m=marks(64,77,185,77,
+'M64 65V151M185 65V140',3);
+m+=cross(185,140);
+}
+
+else if(k==='depth'){
+a=rect(45,44,18,207)+
+rect(63,61,212,173)+
+cylinder(172,120);
+
+m=marks(45,265,275,265,
+'M45 242V278M275 234V278',3);
+}
+
+else{
+a=rect(115,15,120,270,fill)+
+rect(151,42,48,216)+
+screw(175,58)+screw(175,242);
+
+if(slide){
+a+=`<path d="M151 136H137V164H147V153H158V136Z"
+fill="url(#metal)" stroke="#59656a"/>`;
+}else{
+a+=rect(159,111,32,29)+
+rect(159,175,32,24);
+}
+
+if(knob||lever){
+a+=`<ellipse cx="104" cy="135" rx="15"
+ry="35" fill="url(#metal)" stroke="#657177"/>
+<ellipse cx="246" cy="135" rx="15"
+ry="35" fill="url(#metal)" stroke="#657177"/>`;
+if(knob){
+a+=`<circle cx="82" cy="135" r="26"
+fill="url(#round)"/>
+<circle cx="268" cy="135" r="26"
+fill="url(#round)"/>`;
+}else{
+a+=rect(40,124,75,22)+
+rect(235,124,75,22);
+}
+}
+
+if(k==='frontH'){
+m=marks(84,42,84,258,
+'M84 42H151M84 258H151',3);
+}
+
+if(k==='frontW'){
+m=marks(151,28,199,28,
+'M151 20V42M199 20V42',3);
+}
+
+if(k==='pitch'){
+m=marks(100,58,100,242,
+'M100 58H175M100 242H175',3);
+m+=cross(175,58)+cross(175,242);
+}
+
+if(k==='thick'){
+m=marks(115,25,235,25,
+'M115 15V39M235 15V39',3);
+}
+
+if(k==='mark'){
+m=`<rect x="150" y="75"
+width="50" height="28"
+fill="none" stroke="#ed202d"
+stroke-width="3" stroke-dasharray="5 3"/>`;
+a+=`<text x="175" y="93"
+font-size="10" text-anchor="middle">刻印</text>`;
+}
+}
+
+return `<div class="photo">
+<svg viewBox="0 0 350 300">
+${defs()}${a}${m}
+</svg></div>
+<p class="caption">参考模式図・型式により形状が異なります
+${k==='depth'?'（錠ケースを外した状態）':''}
+</p>`;
+}
+
+function graphic(k){
+if(!NUM.includes(k)&&k!=='mark')return '';
+
+if(s.door==='開き戸'&&
+s.kind==='レバーハンドル錠'&&PHOTO[k]){
+return photoGuide(k);
+}
+return schematic(k);
+}
+
+function selectField(k,options){
+return `<label class="field">
+<select onchange="set('${k}',this.value)">
+<option value="">未確認</option>
+${options.map(([v,l])=>
+`<option value="${esc(v)}"
+${String(s.values[k])===String(v)?'selected':''}>
+${esc(l)}</option>`).join('')}
+</select></label>`;
+}
+
+function measureScreen(){
+const a=steps(),i=index(),k=a[i];
+let body='';
+
+if(k==='review'){
+body=a.slice(0,-1).map((x,j)=>{
+const v=s.values[x];
+const text=v==null||v===''?'未入力':
+x==='fn'?FUN[v]:
+v+(NUM.includes(x)?' mm':'');
+return `<div class="review">
+<span>${T[x]}<br><b>${esc(text)}</b></span>
+<button class="secondary"
+onclick="jump(${j})">修正</button>
 </div>`;
-
-if(s.step===1){
-
-h+=`<h2>扉の種類を選択</h2>
-${['開き戸','片引き戸','引違い戸'].map(d=>
-`<button class="option" onclick="pickDoor('${d}')">
-${iconDoor(d)}<span>${d}</span>›
-</button>`).join('')}
-
-<div class="panel">
-<h3>型式から検索</h3>
-<div class="search">
-<input id="query" value="${esc(s.query)}" placeholder="例：FG3、SL60、LA">
-<button onclick="findModel()">検索</button>
-</div>
-</div>
-
-${memoPanel()}
-
-<p class="hint">収録：${DB.length}系列・廃止品${OLD.length}件。特殊錠・電気錠など未収録。</p>`;
+}).join('');
 }
 
-if(s.step===2){
+else if(NUM.includes(k)){
+body=`<label class="field">
+<span>測った寸法を入力</span>
+<div class="entry">
+<input type="number" inputmode="decimal"
+min="0.1" step="any"
+placeholder="—"
+value="${esc(s.values[k])}"
+oninput="set('${k}',this.value)">
+<b>mm</b>
+</div></label>`;
+}
 
-const kinds=[...new Set(DB.filter(x=>x.door===s.door).map(x=>x.kind))];
+else if(k==='mount'){
+body=selectField(k,[
+['surface','面付'],
+['embed','埋込み']
+]);
+}
 
-h+=`<h2>錠前の種類を選択</h2>
+else if(k==='fn'){
+body=selectField(k,Object.entries(FUN));
+}
 
-${kinds.map(k=>`<button class="option" onclick="pickKind('${k}')">
-<span>${esc(k)}
-<small>${DB.filter(x=>x.door===s.door&&x.kind===k).map(x=>x.id).join('・')}</small>
-</span>›
-</button>`).join('')}
+else if(k==='cy'){
+body=selectField(k,
+['U9','WR','PR','LB','JN'].map(x=>[x,x]));
+}
 
-<button class="option" onclick="pickKind('不明')">
-<span>種類がわからない・全部見る</span>›
+else{
+body=`<label class="field">
+<input type="text"
+placeholder="${k==='mark'?'例：LA、FG3（任意）':'任意'}"
+value="${esc(s.values[k])}"
+oninput="set('${k}',this.value)">
+</label>`;
+}
+
+return `<section class="panel guide">
+<div class="count">採寸ガイド ${i+1} / ${a.length}</div>
+${bar(a.length,i)}
+<h2>${T[k]}</h2>
+${graphic(k)}
+${body}
+<div class="nav">
+<button class="secondary" onclick="move(-1)">‹ 戻る</button>
+<button onclick="move(1)">
+${k==='review'?'近い錠前を探す':'次へ ›'}
 </button>
-<button class="secondary" onclick="go(1)">戻る</button>`;
-}
-
-if(s.step===3){
-
-let joint=s.door==='引違い戸';
-
-h+=`<h2>わかる寸法だけ入力</h2>
-
-<div class="panel">
-${guide()}
-<p class="hint">模式図・mm単位。扉を開け、安全な状態で採寸。</p>
-
-<label class="field">
-<span>既存刻印・型式（任意）</span>
-<input placeholder="例：FG3" value="${esc(s.values.mark)}"
-oninput="set('mark',this.value)">
-</label>
-
-${joint?
-field('inner','内框厚')
-+field('outer','外框厚')
-+sel('mount','取付方法',[['surface','面付'],['embed','埋込み']])
-:
-field('bs','バックセット BS（フロント面〜中心）')
-+field('thick','扉厚')
-+field('frontH','フロント長さ')
-+field('frontW','フロント幅')
-+field('pitch','取付ビスピッチ（中心〜中心）')
-+`<details ${s.values.depth||s.values.mount?'open':''}>
-<summary>その他の採寸（任意）</summary>
-${field('depth','ケース深さ')}
-${s.door==='片引き戸'?
-sel('mount','取付方法',[['surface','面付'],['embed','埋込み']]):''}
-</details>`}
-
-<details ${s.values.fn||s.values.cy?'open':''}>
-<summary>操作・シリンダー（任意）</summary>
-${sel('fn','外側・内側の操作',Object.entries(FUN))}
-${sel('cy','希望シリンダー',['U9','WR','PR','LB','JN'].map(x=>[x,x]))}
-</details>
-
-<label class="field">
-<span>現場名・備考</span>
-<input value="${esc(s.values.note)}"
-placeholder="現場・仕上・左右勝手など"
-oninput="set('note',this.value)">
-</label>
-
-<div class="note">
-1項目だけでも、空欄のままでも検索できます。
-寸法が違っても候補を除外しません。
 </div>
-</div>
-
-<div class="row">
-<button class="secondary" onclick="go(2)">戻る</button>
-<button onclick="searchDimensions()">近い錠前を探す</button>
-</div>`;
-}
-
-if(s.step===4)h+=results();
-
-root.innerHTML=h;
+</section>`;
 }
 
 function evaluate(x,q,olds){
+const rows=[],warnings=[];
+let total=0,used=0,missing=0,far=0;
 
-const v=s.values;
-const rows=[];
-const warnings=[];
-
-let total=0,used=0,close=0,exact=0,far=0,missing=0;
-
-function dimension(k,expected,width,weight,mode='fixed'){
-
+function dim(k,expected,width,weight,isRange=false){
 const n=val(k);
 if(n===null)return;
 
 if(expected==null){
 missing+=weight;
 rows.push({
-l:labels[k],
-actual:fmt(n),
-ref:'未収録',
-delta:'要確認',
-state:'unknown'
+k,n,ref:'未収録',
+delta:'要確認',state:'unknown'
 });
 return;
 }
 
-let diff,ok,ref,delta;
+let diff,ref,delta,ok;
 
-if(mode==='range'){
-
+if(isRange){
 ok=n>=expected[0]&&n<expected[1];
-
 diff=ok?0:Math.max(expected[0]-n,n-expected[1],0);
-
 ref=range(expected);
-
 delta=ok?'○ 範囲内':
-n<expected[0]
-?'下限まで +'+fmt(expected[0]-n)+' mm'
-:'上限まで '+fmt(expected[1]-n)+' mm（上限含まず）';
-
+n<expected[0]?
+'+'+fmt(expected[0]-n)+' mm':
+fmt(expected[1]-n)+' mm（上限含まず）';
 }else{
-
 const a=Array.isArray(expected)?expected:[expected];
-
-const nearest=a.reduce((p,c)=>
+const near=a.reduce((p,c)=>
 Math.abs(c-n)<Math.abs(p-n)?c:p);
-
-const signed=fmt(nearest-n);
-
-diff=Math.abs(nearest-n);
+const d=fmt(near-n);
+diff=Math.abs(near-n);
 ok=diff<0.00001;
-ref=String(nearest);
-delta=ok?'○ 一致':(signed>0?'+':'')+signed+' mm';
-
+ref=near+' mm';
+delta=ok?'○ 一致':(d>0?'+':'')+d+' mm';
 }
 
 used+=weight;
-
-let points=ok?1:Math.max(-1,1-diff/width);
-
-if(!ok&&diff===0)points=.5;
-
-total+=weight*points;
-
-if(ok){
-exact++;
-close++;
-}else if(diff<=width){
-close++;
-}else{
-far++;
-}
+total+=weight*(ok?1:Math.max(-1,1-diff/width));
+if(!ok&&diff>width)far++;
 
 rows.push({
-l:labels[k],
-actual:fmt(n),
-ref:ref+' mm',
-delta,
-state:ok?'ok':diff<=width?'close':'far'
+k,n,ref,delta,state:ok?'ok':'bad'
 });
 }
 
-let fn=val('fn');
-let t=x.ft?.[fn]||x.t;
+const v=s.values;
+const fn=val('fn');
+const t=x.ft?.[fn]||x.t;
 
-if(x.ft&&fn===null&&val('thick')!==null){
+if(x.ft&&fn===null&&val('thick')!==null)
 warnings.push('扉厚は標準仕様で比較。機能番号により異なる');
-}
 
-let lim=x.id==='SL99'&&
-(String(v.fn)==='5'||(['LB','JN'].includes(v.cy)&&['1','2'].includes(String(v.fn))))
-?(String(v.fn)==='5'?42:58):Infinity;
+let limit=Infinity;
+
+if(x.id==='SL99'){
+if(String(v.fn)==='5')limit=42;
+else if(['LB','JN'].includes(v.cy)&&
+['1','2'].includes(String(v.fn)))limit=58;
+}
 
 if(s.door==='引違い戸'){
-
-dimension('inner',x.inner?
-[x.inner[0],Math.min(x.inner[1],lim)]:null,5,3,'range');
-
-dimension('outer',x.outer?
-[x.outer[0],Math.min(x.outer[1],lim)]:null,5,3,'range');
-
+dim('inner',x.inner?
+[x.inner[0],Math.min(x.inner[1],limit)]:null,
+5,3,true);
+dim('outer',x.outer?
+[x.outer[0],Math.min(x.outer[1],limit)]:null,
+5,3,true);
 }else{
-
-dimension('bs',x.bs,5,5);
-dimension('thick',t,5,2,'range');
-
-for(const [k,w,weight] of [
-['frontH',10,4],
-['frontW',3,3],
-['pitch',10,4],
-['depth',10,3]
-]){
-dimension(k,x[k],w,weight);
+dim('bs',x.bs,5,5);
+dim('thick',t,5,2,true);
+dim('frontH',x.frontH,10,4);
+dim('frontW',x.frontW,3,3);
+dim('pitch',x.pitch,10,4);
+dim('depth',x.depth,10,3);
 }
 
-}
-
-if(v.fn!=null&&v.fn!==''){
-if(!x.f.includes(Number(v.fn)))
+if(v.fn!=null&&v.fn!==''&&
+!x.f.includes(Number(v.fn))){
 warnings.push('選択した機能番号に非対応');
 }
 
-if(v.cy&&!x.c.split('・').includes(v.cy))
+if(v.cy&&!x.c.split('・').includes(v.cy)){
 warnings.push('選択したシリンダーに非対応');
+}
 
 if(x.id==='HM'&&String(v.fn)==='0'&&val('bs')===127)
 warnings.push('0型はBS127不可');
@@ -558,234 +797,205 @@ if(x.id==='HM'&&v.cy==='PR'&&val('thick')!==null&&
 (val('thick')<33||val('thick')>=50))
 warnings.push('PR扉厚非対応');
 
-if(['DA','LA'].includes(x.id)&&v.cy==='LB'&&val('bs')===31)
+if(['LA','DA'].includes(x.id)&&
+v.cy==='LB'&&val('bs')===31)
 warnings.push('LBはBS38以上');
 
-if(x.id==='DVF'&&v.cy==='LB'&&val('thick')!==null&&val('thick')<33)
+if(x.id==='DVF'&&v.cy==='LB'&&
+val('thick')!==null&&val('thick')<33)
 warnings.push('LB扉厚非対応');
 
-const sameKind=!s.door||s.kind==='不明'||!s.kind||x.kind===s.kind;
-
+const same=!s.kind||s.kind==='不明'||x.kind===s.kind;
 const mark=!!q&&isModel(q,x.id);
-
 const replacement=olds.some(a=>isModel(a[2],x.id));
-
 const partial=!!q&&x.id.startsWith(q);
 
 const rank=
-(mark?100:replacement?75:partial?25:0)
-+(sameKind?12:0)
-+(used?total/(used+missing)*30:0)
-+Math.min(used,12)*.3
--warnings.length*4;
+(mark?100:replacement?75:partial?25:0)+
+(same?12:0)+
+(used?total/(used+missing)*30:0)+
+Math.min(used,12)*.3-
+warnings.length*4;
 
 return {
-x,rows,warnings,used,close,exact,far,
-missing,sameKind,mark,replacement,rank
+x,rows,warnings,rank,same,
+mark,replacement,used,far
 };
 }
 
-function info(x){
+function compare(rows){
+if(!rows.length)
+return '<p class="hint">入力寸法の照合なし</p>';
 
-let rows=x.bs?
-[
+return `<table class="compare">
+<thead><tr>
+<th>項目</th><th>実測</th>
+<th>製品寸法</th><th>差・判定</th>
+</tr></thead>
+<tbody>
+${rows.map(r=>`
+<tr class="${r.state}">
+<th>${T[r.k]}</th>
+<td>${r.n}</td>
+<td>${esc(r.ref)}</td>
+<td><b>${esc(r.delta)}</b></td>
+</tr>`).join('')}
+</tbody></table>`;
+}
+
+function info(x){
+let a=x.bs?[
 ['BS',x.bs.join(' / ')+' mm'],
-['扉厚（標準）',range(x.t)+' mm']
-]:
-[
+['扉厚',range(x.t)+' mm']
+]:[
 ['内框厚',range(x.inner)+' mm'],
 ['外框厚',range(x.outer)+' mm']
 ];
 
-for(const k of ['depth','frontH','frontW','pitch','space']){
-if(x[k]!=null)
-rows.push([labels[k],x[k]+' mm']);
+for(const k of ['frontH','frontW','pitch','depth']){
+if(x[k]!=null)a.push([T[k],x[k]+' mm']);
 }
 
-if(x.gapMax!=null)
-rows.push(['チリ',x.gapMax+'mm以下']);
-
-if(x.gap)
-rows.push(['チリ（面付）',range(x.gap)+'mm']);
-
 return `<div class="spec">
-${rows.map(([l,v])=>`<div>
-<small>${esc(l)}</small>
-<b>${esc(v)}</b>
-</div>`).join('')}
+${a.map(([k,v])=>
+`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`
+).join('')}
 </div>
-
-<div class="hint">
+<p class="hint">
 機能番号：${x.f.join(' / ')}<br>
-シリンダー：${esc(x.c)}<br>
+シリンダー：${x.c}<br>
 ${esc(x.note)}
-</div>
-
-<p class="source">MIWA第34版 本文 P${x.p}／外形・切欠図 P${x.d}</p>`;
+</p>
+<p class="caption">
+MIWA第34版 本文 P${x.p}<br>
+外形・切欠図 P${x.d}
+</p>`;
 }
 
 function oldCard(a){
 return `<div class="panel">
-<div class="status">廃止製品</div>
+<div class="red">廃止製品</div>
 <div class="model">${esc(a[0])}</div>
 <p>
 廃止：${esc(a[1])}<br>
 代替：<b>${esc(a[2])}</b><br>
 追加切欠：${esc(a[3])}
 </p>
-<p class="source">MIWA第34版 P${a[4]}。個別取付条件は要確認。</p>
+<p class="caption">第34版 P${a[4]}・個別取付条件要確認</p>
 </div>`;
-}
-
-function comparisonTable(rows){
-
-if(!rows.length)
-return '<p class="hint">寸法の照合なし（入力なし）</p>';
-
-return `<table class="compare">
-<thead>
-<tr>
-<th>採寸項目</th>
-<th>実測 mm</th>
-<th>製品寸法</th>
-<th>差・判定</th>
-</tr>
-</thead>
-
-<tbody>
-${rows.map(r=>`
-<tr class="${r.state}">
-<th scope="row">${esc(r.l)}</th>
-<td>${esc(r.actual)}</td>
-<td class="product">${esc(r.ref)}</td>
-<td class="delta">${esc(r.delta)}</td>
-</tr>`).join('')}
-</tbody>
-</table>`;
 }
 
 function results(){
-
 const q=norm(s.door?s.values.mark:s.query);
 
-const olds=OLD.filter(a=>q&&(q===a[0]||q===a[0].replace('-','')));
+const olds=OLD.filter(a=>q&&
+(q===a[0]||q===a[0].replace('-','')));
 
 let pool=s.door?
 DB.filter(x=>x.door===s.door):
-DB.filter(x=>q&&(isModel(q,x.id)||x.id.startsWith(q)||olds.some(a=>isModel(a[2],x.id))));
+DB.filter(x=>q&&(
+isModel(q,x.id)||
+x.id.startsWith(q)||
+olds.some(a=>isModel(a[2],x.id))
+));
 
-let fallback=!s.door&&!pool.length;
+const fallback=!s.door&&!pool.length;
 
 if(fallback)pool=DB.slice();
 
-const list=pool.map(x=>evaluate(x,q,olds))
+const list=pool
+.map(x=>evaluate(x,q,olds))
 .sort((a,b)=>b.rank-a.rank);
 
-let h=`<h2>${s.door?'近い錠前の候補':'型式検索結果'}（${list.length}件）</h2>
-
+let h=`<h2>錠前検索結果（${list.length}件）</h2>
 <div class="note">
-候補の順位であり、適合保証ではありません。
-数mmの差でも加工や交換不可の場合があります。
-赤字は寸法差、緑は一致・範囲内、灰色は未収録。
-チリ・スペーシングは検索対象外です。
-正式手配前に切欠・取付・機能を確認してください。
+寸法や刻印から検索した参考候補です。
+赤字は寸法差、緑は一致・範囲内、
+灰色は寸法未収録です。
+無加工での適合を保証するものではありません。
+正式手配前に切欠・取付条件をご確認ください。
 </div>
-
-${fallback?'<p class="hint">一致する現行・代替型式の詳細が未収録のため、参考として収録型式一覧を表示しています。</p>':''}
-
+${fallback?
+'<p class="hint">該当型式の詳細が未収録のため、参考一覧を表示しています。</p>':''}
 ${olds.map(oldCard).join('')}`;
 
-if(!list.length)
-h+='<div class="panel">代替型式の詳細は未収録です。上記の代替情報を確認してください。</div>';
-
-for(let i=0;i<list.length;i++){
-
-let a=list[i];
-let x=a.x;
-
-let st=a.mark?'刻印一致・要確認':
+h+=list.map((a,i)=>{
+const x=a.x;
+const st=a.mark?'刻印一致・要確認':
 a.replacement?'代替型式候補・要確認':
-!a.sameKind?'別種類の参考候補':
+!a.same?'別種類の参考候補':
 !a.used?'種類からの候補・寸法未照合':
-a.rows.some(r=>r.state==='close'||r.state==='far')||a.warnings.length
-?'参考候補・寸法／条件差あり':
-a.close?'近い寸法の候補・要確認':'参考候補';
+a.rows.some(r=>r.state==='bad')||a.warnings.length?
+'参考候補・寸法／条件差あり':
+'近い寸法の候補・要確認';
 
-let cls=(a.mark||a.replacement||
-(a.sameKind&&a.used&&a.close&&!a.far&&!a.warnings.length))
-?'near':'';
-
-h+=`<div class="panel result ${cls}">
+return `<section class="panel result
+${a.mark||a.replacement?'near':''}">
 <div class="status">${i+1}. ${st}</div>
-<div class="model">${esc(x.id)}</div>
-<div>${esc(x.name)}</div>
-<div class="sub">${esc(x.door)} ／ ${esc(x.kind)}</div>
-
-${comparisonTable(a.rows)}
-
+<div class="model">${x.id}</div>
+<b>${x.name}</b>
+<p class="hint">${x.door} ／ ${x.kind}</p>
+${compare(a.rows)}
 ${a.warnings.length?
-`<p class="red">要確認：${esc(a.warnings.join('、'))}</p>`:''}
-
+`<p class="red">${esc(a.warnings.join('、'))}</p>`:''}
 <details>
-<summary>カタログ寸法・手配条件</summary>
+<summary>製品寸法・手配条件</summary>
 ${info(x)}
 </details>
-
-<button class="secondary" onclick="addMemo('${x.id}')">
+<button class="secondary"
+onclick="addMemo('${x.id}')">
 手配確認リストに追加
 </button>
-</div>`;
-}
+</section>`;
+}).join('');
 
 return h+`<div class="row">
-<button class="secondary" onclick="go(${s.door?3:1})">戻る</button>
+<button class="secondary"
+onclick="go(${s.door?3:1})">戻る</button>
 <button onclick="resetNew()">新規検索</button>
-</div>
-${memoPanel()}`;
+</div>${memoPanel()}`;
 }
 
 function memoPanel(){
-
 return `<div class="panel">
 <h3>手配確認リスト（${s.memo.length}件）</h3>
-
 ${s.memo.map((m,i)=>`
-<div style="border-bottom:1px solid #dce7e3;padding:10px 0">
+<div class="review">
+<div>
 <b>${i+1}. ${esc(m.id)}</b>
-<div class="hint">${esc(m.text)}</div>
-<button class="secondary" style="min-height:35px;padding:6px 10px"
+<p class="hint">${esc(m.text)}</p>
+</div>
+<button class="secondary"
 onclick="removeMemo(${i})">削除</button>
 </div>`).join('')}
-
 ${s.memo.length?
-`<div class="row" style="margin-top:12px">
+`<div class="row" style="margin-top:14px">
 <button onclick="shareMemo()">共有・LINE</button>
-<button class="secondary" onclick="window.print()">印刷・PDF</button>
+<button class="secondary"
+onclick="window.print()">印刷・PDF</button>
 </div>`:
-'<p class="hint">候補を追加すると端末内に保存されます。</p>'}
-
+'<p class="hint">追加した候補は端末内に保存されます。</p>'}
 </div>`;
 }
 
 function addMemo(id){
-
 const x=DB.find(a=>a.id===id);
-
 const text=Object.entries(s.values)
-.filter(([k,v])=>v!==''&&!['gap','space'].includes(k))
-.map(([k,v])=>`${labels[k]||k}：${v}`).join(' / ');
-
-const cmp=evaluate(x,'',[]).rows
-.map(r=>`${r.l} 実測${r.actual}mm → 製品${r.ref}（${r.delta}）`)
+.filter(([k,v])=>v!==''&&k!=='gap'&&k!=='space')
+.map(([k,v])=>
+`${T[k]||k}：${v}${NUM.includes(k)?'mm':''}`)
 .join(' / ');
+
+const cmp=evaluate(x,'',[]).rows.map(r=>
+`${T[r.k]} 実測${r.n}mm → 製品${r.ref}（${r.delta}）`
+).join(' / ');
 
 s.memo.push({
 id,
-text:(text||'寸法未入力')
-+(cmp?' / 寸法比較：'+cmp:'')
-+` / 出典 P${x.p}・P${x.d} / 正式品番・取付要確認`
+text:(text||'寸法未入力')+
+(cmp?' / 寸法比較：'+cmp:'')+
+` / 出典 P${x.p}・P${x.d} / 正式品番・取付要確認`
 });
-
 save();
 draw();
 }
@@ -797,9 +1007,9 @@ draw();
 }
 
 async function shareMemo(){
-
-let text='【MIWA 錠前 手配確認リスト】\n'
-+s.memo.map((m,i)=>`${i+1}. ${m.id}\n${m.text}`).join('\n\n');
+const text='【MIWA 錠前 手配確認リスト】\n\n'+
+s.memo.map((m,i)=>
+`${i+1}. ${m.id}\n${m.text}`).join('\n\n');
 
 if(navigator.share){
 try{
@@ -809,27 +1019,69 @@ return;
 if(e.name==='AbortError')return;
 }
 }
-
 try{
 await navigator.clipboard.writeText(text);
 alert('コピーしました');
 }catch(e){
 prompt('コピーして共有',text);
 }
-
 }
 
-function resetNew(){
-s.step=1;
-s.door='';
-s.kind='';
-s.values={};
-s.query='';
-go(1);
+function draw(){
+let h=`<div class="step">
+STEP ${s.step} / 4　
+${esc(s.door)} ${esc(s.kind)}
+</div>${bar(4,s.step-1)}`;
+
+if(s.step===1){
+h+=`<h2>扉の種類を選択</h2>
+${['開き戸','片引き戸','引違い戸'].map(d=>`
+<button class="option" onclick="pickDoor('${d}')">
+${doorIcon(d)}<span>${d}</span>›
+</button>`).join('')}
+<div class="panel">
+<h3>型式から検索</h3>
+<div class="search">
+<input id="query"
+value="${esc(s.query)}"
+placeholder="例：LA、FG3">
+<button onclick="findModel()">検索</button>
+</div>
+</div>
+${memoPanel()}
+<p class="caption">
+現行16系列・廃止品12件収録
+</p>`;
+}
+
+if(s.step===2){
+const kinds=[...new Set(
+DB.filter(x=>x.door===s.door)
+.map(x=>x.kind)
+)];
+
+h+=`<h2>錠前の種類を選択</h2>
+${kinds.map(k=>`
+<button class="option" onclick="pickKind('${k}')">
+<span>${esc(k)}
+<small>${DB.filter(x=>
+x.door===s.door&&x.kind===k
+).map(x=>x.id).join('・')}</small>
+</span>›
+</button>`).join('')}
+<button class="option" onclick="pickKind('不明')">
+<span>種類がわからない</span>›
+</button>
+<button class="secondary" onclick="go(1)">戻る</button>`;
+}
+
+if(s.step===3)h+=measureScreen();
+if(s.step===4)h+=results();
+
+root.innerHTML=h;
 }
 
 draw();
-
 </script>
 </body>
 </html>
